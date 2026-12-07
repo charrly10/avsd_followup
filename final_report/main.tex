@@ -1,0 +1,194 @@
+\documentclass[letterpaper]{article}
+\usepackage{aaai}
+\usepackage{times}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage{graphicx}
+\frenchspacing
+\setlength{\pdfpagewidth}{8.5in}
+\setlength{\pdfpageheight}{11in}
+\pdfinfo{/Title (A Rule-Based Expert System for Follow-Up After Complete Atrioventricular Canal Repair) /Author (Carlos Sisniega)}
+\setcounter{secnumdepth}{0}
+\newcommand{\prompt}[1]{\par\noindent\textit{#1}\par}
+\begin{document}
+\title{A Rule-Based Expert System for Follow-Up Care After Complete Atrioventricular Canal Repair}
+\author{Carlos Sisniega, MD\\Rashkind Scholar \\ Pediatric Cardiology Advanced Imaging Fellow\\Children’s Hospital of Philadelphia\\MSCE Candidate, University of Pennsylvania}
+\maketitle
+\pagestyle{plain}
+\thispagestyle{plain}
+\begin{abstract}
+Planning outpatient follow-up after complete atrioventricular canal repair requires two judgments: whether a child is suitable for routine surveillance and, if so, how soon the child should return. I developed a rule-based expert system in CLIPS to support these decisions using American College of Cardiology guidance and project-defined eligibility and scoring rules. The system uses forward chaining to evaluate the patient's history, anatomy, and postoperative course. For eligible patients with an adequate discharge echocardiogram, it assigns a residual lesion score and reports a follow-up interval. When scoring stops, the system identifies the finding that prompted individual review or the limitation in image quality. Verification used five cases based on recorded discharge echocardiograms, supplemented with synthetic clinical histories, and seven controlled variants. All 12 runs matched their prespecified outputs. Six produced a follow-up interval of 3--6 months, three produced an interval of 2--3 months, and three stopped before scoring. These findings demonstrate that the system implemented the tested rules as intended. Independent cardiologist review is needed to evaluate the clinical appropriateness of its recommendations.
+\end{abstract}
+
+\section{Background}
+
+\subsection{Atrioventricular Septal Defects}
+
+Atrioventricular septal defects (AVSDs), also called atrioventricular canal defects, are a group of congenital heart defects (CHD) in which the right and left sides of the heart share a common atrioventricular (AV) junction. In a complete AVSD, a common AV valve spans both ventricles, and openings in the atrial and ventricular septa allow blood to flow between the two sides of the heart. After birth, blood typically flows from left to right through these openings, increasing blood flow to the lungs. The common AV valve may also leak, a finding termed AV valve regurgitation. The anatomy of the AV junction also gives the left ventricle an elongated outflow tract, which can become obstructed even after the septal defects have been repaired. AVSDs account for approximately 4--5\% of congenital heart defects and occur in an estimated 0.19 per 1,000 live births. Approximately 40\% of children with trisomy 21 have CHD. Among children with both trisomy 21 and CHD, about 45\% have an AVSD \cite{cohenAVSD}.
+
+Figure \ref{fig:avsd-anatomy} illustrates the spectrum of atrioventricular septal defects. The expert system described here focuses on follow-up after repair of the complete form.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{avsd_anatomy.png}
+    \caption{Anatomy of atrioventricular septal defects.
+    (A) The four forms differ in the size of the ventricular
+    communication and in how the common atrioventricular valve opens
+    into the ventricles.
+    (B) The common valve viewed from the atria, showing the superior
+    and inferior bridging leaflets.
+    Reproduced from Figure 32.1 in the chapter by Truong, Rogers,
+    and Cohen \cite{cohenAVSD}.}
+    \label{fig:avsd-anatomy}
+\end{figure*}
+
+Another important distinction for surgical planning is whether the defect is balanced. In a balanced complete AVSD, the common AV valve opens into both ventricles, and both are adequately developed to support a two-ventricle circulation. In an unbalanced defect, the valve opens predominantly into one ventricle, and the smaller ventricle may be unable to support its share of the circulation after repair. Associated conditions, including tetralogy of Fallot, abnormalities of the left AV valve, and heterotaxy syndrome, can further alter the surgical approach \cite{cohenAVSD}. This project focuses on children with a balanced complete AVSD who undergo two-ventricle repair.
+
+\subsection{Medical management and surgical repair}
+
+Before repair, excess pulmonary blood flow can cause rapid breathing, difficulty feeding, and poor weight gain. Diuretics can relieve symptoms, and nutritional support can help the infant grow while awaiting surgery. Repair of a complete AVSD generally takes place in infancy and involves closing the atrial and ventricular septal defects and reconstructing the common AV valve to create separate right and left valve openings \cite{cohenAVSD}.
+
+One reason for repair in infancy is to limit prolonged exposure of the pulmonary circulation to high blood flow and pressure. As pulmonary vascular resistance rises, less blood may cross the septal defects from left to right. An infant may therefore show fewer signs of pulmonary overcirculation even as pulmonary vascular disease progresses. In advanced disease, the decision to close the defect depends in part on whether the pulmonary vascular changes are reversible \cite{vanderFeen2019}.
+
+Trisomy 21, prematurity, and chronic lung disease (CLD) are relevant when assessing a child's risk of pulmonary hypertension (PH) \cite{pediatricPH}. The global TOPP registry illustrates the consequences once pulmonary arterial hypertension (PAH) is established. Among 242 children with newly diagnosed PAH, an estimated 71.8\% were alive at five years without having undergone transplantation, atrial septostomy, or Potts shunt palliation \cite{ploegstra2024topp}. In the present project, the discharge assessment brings the child's baseline risk factors and postoperative course together to identify patients who warrant individual review.
+
+\subsection{Prior deductive AI and the rationale for rules}
+When a child returns to the outpatient cardiologist after repair, the discharge echocardiogram is only one part of the follow-up decision. The cardiologist also needs to know whether the child had risk factors for PH before surgery and whether the postoperative course raised additional concerns. A rule-based expert system can bring these findings together by asking targeted questions and explaining why a particular child may need closer follow-up.
+
+Prior work in pediatric cardiology illustrates how expert systems can support clinical decisions. Holzer and colleagues developed PrioHeart, a rule-based system that used fuzzy reasoning to prioritize children awaiting cardiac surgery \cite{holzer2006prioheart}. An accompanying editorial discussed the potential role of fuzzy logic in pediatric cardiology \cite{franklin2006fuzzy}. More recently, Toni and colleagues developed and retrospectively evaluated a hybrid decision support system for predicting medication-related adverse effects in children with CHD \cite{toni2026decision}. The present project applies rule-based reasoning to a different decision: whether a child qualifies for routine surveillance after complete AVSD repair and, if so, how soon the child should return.
+
+I developed a rule-based expert system in CLIPS to support follow-up planning after repair of a balanced complete AVSD. The system combines American College of Cardiology (ACC) guidance on outpatient surveillance \cite{acc} with project-defined rules for assessing eligibility and interpreting the discharge echocardiogram. I tested whether the system applied these rules as intended, including when a measurement fell exactly at a scoring threshold or a clinical finding warranted individual review.
+
+\subsection{Expert knowledge}
+The first decision is whether routine surveillance is appropriate for a particular child. The ACC provides an outpatient follow-up pathway for repaired AVSDs \cite{acc}. To assess eligibility for that pathway, the project's rules consider the child's preoperative risk factors alongside the postoperative course. PH can be difficult to recognize in infants because findings such as poor feeding, rapid breathing, and poor growth are nonspecific \cite{pediatricPH,berger2012topp}. The system therefore flags concerning findings for individual review before assigning a routine follow-up interval.
+
+The second decision is how soon an eligible child should return for follow-up. In a Pediatric Heart Network (PHN) study of 215 children undergoing AVSD repair, age at repair and preoperative clinical characteristics differed across anatomic subtypes. After accounting for age at repair, the investigators found no association between AVSD subtype and either the severity of left AV valve regurgitation or growth failure six months after surgery \cite{kaza2011avsd}. In this project, anatomy helps determine eligibility for routine surveillance, while residual findings on the discharge echocardiogram guide the follow-up interval.
+
+Subsequently, the PHN group studied the relationship between residual lesions and early postoperative outcomes in 1,149 infants, including 249 who underwent complete AVSD repair. The investigators used postoperative echocardiographic findings and clinical events to classify residual lesions into three categories. Major residual lesions were associated with fewer days alive and out of the hospital during early recovery \cite{nathan2021residual}. This finding informed the choice to use discharge echocardiographic findings in the present expert system. For outpatient follow-up, I defined two scoring categories and linked each to a visit interval.
+
+\section{Methods}
+\subsection{Setting and data source}
+I developed the expert system for use at the transition from hospital discharge to outpatient cardiology follow-up after complete AVSD repair. For the demonstration, I selected five discharge echocardiograms from the Pediatric Heart Network Residual Lesion Score study dataset (\texttt{dce\_avc.csv}). The records provided ventricular function, AV valve findings, and residual septal defect measurements. Because the discharge echocardiography file contained only part of the information required by the clinical interview, I supplied the remaining historical and postoperative details as synthetic inputs.
+
+\section{Design}
+\subsection{Representing clinical knowledge}
+At discharge, the outpatient cardiologist needs to know which features of the child's history, repair, and recovery should influence follow-up. These details may appear in separate parts of the medical record. I represented the decision as a set of IF--THEN rules so that each new finding could be combined with information already established during the consultation. For example, once the system establishes that a child meets the anatomic criteria for routine follow-up, a subsequent finding of additional heart failure therapy at discharge can still trigger individual review. This progression from observed findings to a clinical conclusion is the basis for forward chaining in this project.
+
+\subsection{Basic design}
+I implemented the expert system in CLIPS as a forward-chaining production system. CLIPS provides the reusable shell and inference engine. The project file, \texttt{cavc\_followup.clp}, contains the clinical questions and rules specific to follow-up after complete atrioventricular canal repair. As shown in Figure \ref{fig:cavc-architecture}, the clinician's answers enter working memory as case-specific facts. The inference engine matches those facts to the clinical rules and records intermediate conclusions, such as eligibility for routine follow-up. A reporting rule then uses the available conclusions to explain why the assessment stopped or, for a child who reaches scoring, to report the residual lesion score and follow-up interval.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{CAVC_system_architecture.drawio.pdf}
+    \caption{Architecture of the expert system for follow-up after
+    AVSD repair. The clinician's answers enter working memory as case-specific facts. The CLIPS inference engine matches these facts to rules in the knowledge base and
+    records intermediate conclusions, including eligibility and the residual lesion score. Reporting rules use those conclusions to display a visit interval or explain why scoring stopped. The component layout is adapted from Holzer et al.\
+    \cite{holzer2006prioheart}, which also supplies the CLIPS logo.}
+    \label{fig:cavc-architecture}
+\end{figure*}
+
+\subsection{Knowledge base and user interface}
+
+The \emph{knowledge base} contains the clinical questions and IF--THEN rules used to evaluate a case. Each rule specifies which facts must be present and what action to take when those conditions are met. For example, if the clinician reports a residual ventricular septal defect (VSD), a rule prompts for its diameter. A scoring rule can then compare that measurement with the 3 mm threshold. The threshold is part of the knowledge base and applies across cases. The measured diameter is a case-specific fact stored in \emph{working memory}.
+
+The \emph{question base} defines the prompts presented to the clinician through the text-based \emph{user interface}. The clinician enters the patient's history and operative findings first. If the initial screen is satisfied, the system records that the child is potentially eligible and asks about the postoperative course. Only children who pass both screens proceed to the discharge echocardiogram questions. In this way, both the clinician's answers and the system's intermediate conclusions determine which question appears next.
+
+\subsection{Inference engine and forward chaining}
+
+The CLIPS inference engine uses a \emph{match--resolve--act} cycle. During matching, CLIPS compares the facts in working memory with each rule's conditions and places matching rule instances on the \emph{agenda}. If several rules are ready to fire, conflict resolution determines which one fires next. Firing a rule can add a new fact to working memory. For example, once a scoring rule records a residual lesion score of 2, that fact activates a separate reporting rule that displays the 2--3-month follow-up interval. This use of one rule's conclusion as another rule's input is \emph{forward chaining}.
+
+The consultation proceeds through three stages. First, the patient's history and the details of the repair determine potential eligibility for routine follow-up. Second, the postoperative course determines whether the child can proceed to scoring or requires individual review because of concern for PH or a complicated recovery. Third, the system checks the quality of the discharge echocardiogram. A poor-quality study triggers a warning and ends the assessment. For studies of fair or better quality, the system evaluates left and right ventricular function, regurgitation and mean inflow gradient across each AV valve, and the presence and size of any residual atrial septal defect's (ASD) or VSD's. These findings determine the project-defined residual lesion score.
+
+For example, consider an eligible child whose discharge echocardiogram shows a right AV valve mean inflow gradient of 7 mmHg. Once the required echocardiographic findings are recorded, this measurement alone exceeds the project's 6 mmHg cutoff and satisfies the rule for a residual lesion score (RLS) of 2. If the gradient were exactly 6 mmHg and all other findings met the lower-category criteria, the system would assign RLS 1. A separate reporting rule uses the score to recommend clinic visits every 2--3 months for RLS 2 or every 3--6 months for RLS 1 through the first year after discharge.
+
+The system uses the residual septal defect findings in two ways. Defect diameter contributes to the residual lesion score, whereas the presence of either a residual ASD or a residual VSD triggers an endocarditis prophylaxis advisory. After reporting the follow-up interval, the system prompts the clinician to confirm the location of the residual shunt. If the shunt is at or adjacent to a prosthetic patch or device, the advisory states that antibiotic prophylaxis is reasonable before qualifying dental procedures. The message appears once even when both defects are present.
+
+Figure \ref{fig:cavc-forward-chaining} shows how each stage adds a
+conclusion to working memory that the next stage can use.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{CAVC_followup_reasoning_grayscale.drawio.pdf}
+    \caption{Forward chaining after AVSD repair. Read each row from left to right. A rule combines clinical findings with previously established facts to infer a new conclusion. Returning arrows show where that conclusion is used in the next stage. Once a residual lesion score is established, a separate rule assigns the follow-up interval.}
+    \label{fig:cavc-forward-chaining}
+\end{figure*}
+
+\subsection{Explanation system}
+The \emph{explanation system} uses reporting rules to show why the consultation stopped or how often an eligible child should return. At the initial screen, it can identify more than one reason for individual review. For example, if a child was born at 30 weeks and had significant lung disease before repair, the system reports both findings. For children who reach the scoring stage, the system reports the project-defined residual lesion score and its corresponding follow-up interval.
+
+\subsection{Implementation and verification}
+Verification began with five cases based on recorded discharge echocardiograms. Seven additional runs used controlled changes to test eligibility exclusions, the imaging-quality warning, scoring thresholds, and the residual-shunt advisory. Before each run, I used the project's written rules to specify the expected result. For a case expected to reach scoring, I recorded the expected residual lesion score and follow-up interval. For a case expected to stop, I recorded the expected reason and checked that the system would end the consultation without reporting a score or interval.
+
+The 12 test runs used CLIPS 6.4.2 and the final version of \texttt{cavc\_followup.clp}. Each run began with a fresh working memory. Answers were supplied through the system's interview prompts, and the output was compared with the prespecified result. A scored case passed if working memory contained exactly one residual lesion score and the system printed the expected score and follow-up interval exactly once. A stopped case passed if the system displayed the expected exclusion or warning and produced neither a score nor an interval. For cases with a residual septal defect, the shunt advisory also had to appear exactly once, including when both atrial and ventricular defects were present.
+
+The boundary tests used a common reference case with a right AV valve mean inflow gradient of 6 mmHg, a 3 mm residual atrial septal defect (ASD), and no residual ventricular septal defect (VSD). All other findings met the lower-score criteria. Each variant changed one finding from this reference case. One increased the gradient to 6.1 mmHg, and another increased the ASD diameter to 3.1 mm. A third added a 2 mm VSD to test whether the system would issue a single shunt advisory when both defects were present.
+
+\section{Demonstration}
+\subsection{One end-to-end case}
+Case E1 combines discharge echocardiographic findings from blinded record 565 with a synthetic history that satisfies both eligibility screens. In this scenario, the child was born at term, had neither trisomy 21 nor significant lung disease, and underwent complete repair of a balanced AVSD before six months of age without additional procedures. The child required no extracorporeal membrane oxygenation (ECMO), was extubated within 72 hours, and reached room air by postoperative days 3--5 without pulmonary vasodilators. The surgical team removed the chest tubes within five days. At discharge, the child required no additional heart failure therapy, and no B-type natriuretic peptide (BNP) level had been obtained. With these answers, the system proceeded to the discharge echocardiogram.
+
+The discharge echocardiogram in record 565 was of good quality and showed normal function of both ventricles, trivial regurgitation of both AV valves, a left AV valve mean inflow gradient of 4 mmHg, and no residual VSD. The recorded right AV valve mean inflow gradient was 1.7 mmHg, and the residual ASD measured 1.7 mm. For case E1, I set the right gradient to 6 mmHg and the ASD diameter to 3 mm, the upper limits for score 1. All other echocardiographic findings were retained as recorded. CLIPS produced the following output:
+
+\begin{quote}\small\raggedright\ttfamily
+Residual lesion score (RLS) = 1.\par
+Clinic visits every 3-6 months until 1 year after discharge.\par
+Echocardiogram and electrocardiogram at these visits.\par
+Residual ASD or VSD present. Confirm its location relative to the repair.\par
+If the shunt is at or adjacent to a prosthetic patch or device, antibiotic prophylaxis is reasonable before qualifying dental procedures.
+\end{quote}
+
+In case E2, the only change from case E1 was an increase in the right AV valve mean inflow gradient from 6 to 6.1 mmHg. The residual ASD diameter remained at 3 mm. With the gradient now above the cutoff, CLIPS printed \texttt{Residual lesion score (RLS) = 2.} and recommended visits every 2--3 months through the first year after discharge. The conditional shunt advisory appeared once in each run.
+
+\subsection{Boundary cases and stopping conditions}
+Table \ref{tab:cases} summarizes five cases based on recorded discharge echocardiograms and seven test variants. Cases E1 and E3 tested the ASD size threshold. With the right AV valve mean inflow gradient held at 6 mmHg, increasing the ASD diameter from 3 to 3.1 mm changed the score from 1 to 2 and shortened the recommended interval from 3--6 to 2--3 months. Cases E1 and E4 tested the shunt advisory. Adding a 2 mm VSD to the existing 3 mm ASD preserved score 1, and the system printed the advisory exactly once.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.11\textwidth}p{0.38\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\hline
+Case & Recorded finding or synthetic change & Expected output & Observed output \\
+\hline
+A (7) & Moderate left AV valve regurgitation; 2.5 mm ASD & 2 / 2--3 / 1 & 2 / 2--3 / 1 \\
+B (22) & Mild bilateral AV valve regurgitation; 1.3 mm VSD & 1 / 3--6 / 1 & 1 / 3--6 / 1 \\
+C (24) & Mild biventricular dysfunction; no residual shunt & 1 / 3--6 / 0 & 1 / 3--6 / 0 \\
+D (59) & Normal biventricular function; no residual shunt & 1 / 3--6 / 0 & 1 / 3--6 / 0 \\
+E (565) & Right gradient 1.7 mmHg; 1.7 mm ASD & 1 / 3--6 / 1 & 1 / 3--6 / 1 \\
+\hline
+D1 & D with birth at 32 weeks & Initial PH risk exclusion with reason & Stopped; 32 weeks cited \\
+C1 & C with additional heart failure therapy at discharge & Postoperative exclusion & Stopped; complicated course reported \\
+B1 & B with poor discharge echo quality & Quality warning and stop & Warned and stopped \\
+E1 & E with right gradient 6 mmHg and ASD 3 mm & 1 / 3--6 / 1 & 1 / 3--6 / 1 \\
+E2 & E1 with right gradient raised to 6.1 mmHg & 2 / 2--3 / 1 & 2 / 2--3 / 1 \\
+E3 & E1 with ASD diameter raised to 3.1 mm & 2 / 2--3 / 1 & 2 / 2--3 / 1 \\
+E4 & E1 with a 2 mm VSD added; both defects present & 1 / 3--6 / 1 & 1 / 3--6 / 1 \\
+\hline
+\end{tabular}
+\caption{Expected and observed outputs for five source-based cases and seven test variants. Numbers in parentheses identify the source records. For scored cases, each entry lists the residual lesion score, the recommended interval in months during the first year after discharge, and the number of shunt advisories printed. For example, ``2 / 2--3 / 1'' means score 2, visits every 2--3 months, and one advisory. In all three stopped cases, the system produced no score, interval, or advisory. PH denotes pulmonary hypertension.}
+\label{tab:cases}
+\end{table*}
+
+All 12 runs matched their prespecified results. Six produced score 1, three produced score 2, and three stopped before scoring. Each stop occurred at the expected stage. Birth at 32 weeks triggered the initial exclusion, and the system cited gestational age as the reason. Additional heart failure therapy at discharge triggered the postoperative exclusion, which the system reported as a complicated recovery. The case with poor echocardiographic image quality passed both eligibility screens. The subsequent image-quality check stopped the interview before the ventricular and valve questions.
+
+\section{Discussion and Conclusions}
+\subsection{What the demonstration establishes}
+The demonstration illustrates why eligibility and visit timing are separate clinical decisions after AVSD repair. In case C1, additional heart failure therapy at discharge prompted individual review before the system requested any echocardiographic measurements. In case E2, the child passed both eligibility screens, so the right AV valve mean inflow gradient determined the follow-up interval. Together, these cases show how the system uses the postoperative course to decide whether routine surveillance is appropriate and then uses residual findings to determine when an eligible child should return.
+
+The demonstration showed that the system could carry a conclusion from one stage of the consultation into the next and explain how it reached its recommendation. Across five dataset-based cases and seven controlled variants, all 12 runs produced the expected output. For example, the system identified birth at 32 weeks as the reason for individual review and ended the consultation before assigning a score. In an otherwise eligible child, it used the residual echocardiographic findings to assign a score and then used that score to report a follow-up interval. These results establish that the tested rules behaved as specified. 
+
+A potential application is the transition from the inpatient surgical team to the outpatient cardiologist. At a high-volume center, the operative details, respiratory course, discharge medications, and echocardiographic findings may be documented by different clinicians in different parts of the chart. This expert system can direct the clinician to the specific information needed for the follow-up decision and preserve the reason a patient was referred for individual review. Whether this approach reduces chart-review time or prevents clinically important omissions could be measured by testing the expert system in the clinical setting.
+
+\subsection{Implementation trade-offs and next steps}
+One implementation challenge was ensuring that a measurement exactly at a cutoff activated the intended rule. An early version of the lower-score rule accepted the full range of valid inflow gradients, 0--25 mmHg. A gradient of 7 mmHg could therefore satisfy its gradient condition even though the project assigned values above 6 mmHg to the higher category. I separated the allowable input range from the scoring threshold. A paired test illustrates the correction: with the remaining findings held constant, a right AV valve mean gradient of 6 mmHg produced only score 1 and an interval of 3--6 months, whereas 6.1 mmHg produced only score 2 and an interval of 2--3 months. 
+
+The same example illustrates a limitation of fixed thresholds. A difference of 0.1 mmHg changes the recommendation even when a cardiologist might interpret the two measurements similarly. Holzer et al.\ used fuzzy reasoning in PrioHeart to prioritize children awaiting congenital heart surgery \cite{holzer2006prioheart}. Fuzzy variables allow a finding to belong partly to adjacent clinical categories, reflecting the gradual transition between them. In their limited evaluation, the system's rankings correlated with those of individual cardiologists. For the present project, a fuzzy extension could retain the follow-up interval generated by the existing rules while flagging measurements near a cutoff for review. Comparing that approach with the current system would test whether fuzzy variables help identify cases in which a single measurement has disproportionate influence on the recommendation.
+
+A feasible next step is to evaluate consecutive AVSD repairs at a Children's Hospital of Philadelphia Heart Center using the full medical record. The evaluation should include uncomplicated recoveries, patients with PH risk factors, complicated postoperative courses, poor-quality echocardiograms, and residual lesions near the scoring thresholds. Two pediatric cardiologists could independently review each case without seeing the system output, decide whether routine follow-up is appropriate, and select an interval when it is. They could then resolve disagreements to establish a reference decision. I would examine agreement on eligibility separately from agreement on the interval and review each discrepancy to determine whether it arose from missing information, interpretation of an echocardiographic finding, or a clinical consideration absent from the rules. This review would also identify where a center-specific practice, such as routing a patient to a dedicated PH clinic, should be recorded explicitly as a local decision.
+
+The PH screen also offers a prospective research application. The system could place patients who meet prespecified risk criteria and have no established PH diagnosis on a list for longitudinal follow-up. Each entry could retain the date and reason for the flag, allowing investigators to distinguish children identified through baseline risk factors from those who already showed postoperative warning signs. Enrolling the former group before symptoms emerge would create an opportunity to study the pre-symptomatic phase of PH, which is difficult to reconstruct since recruitment usually begins only after diagnosis. Following children who do and do not subsequently develop PH would also permit evaluation of how well the original risk criteria identify the population of interest.
+
+Ultimately, the question interface, working memory, forward-chaining engine, and explanation mechanism could support every CHD covered by the ACC guidance, while each additional lesion or repair would require its own eligibility criteria, residual findings, and follow-up rules.
+
+\bibliographystyle{aaai}
+\bibliography{cavc-references}
+\end{document}
