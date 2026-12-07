@@ -1,0 +1,152 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="reasoning" name="Follow-up reasoning">
+    <mxGraphModel dx="1197" dy="1069" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1170" pageHeight="1210" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="col0" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;text;fillColor=none;strokeColor=none;align=left;fontStyle=1;fontSize=18;" value="Case-specific facts" vertex="1">
+          <mxGeometry height="50" width="315" x="25" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="col1" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;text;fillColor=none;strokeColor=none;align=left;fontStyle=1;fontSize=18;" value="Rule that fires" vertex="1">
+          <mxGeometry height="50" width="320" x="410" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="col2" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;text;fillColor=none;strokeColor=none;align=left;fontStyle=1;fontSize=18;" value="New knowledge in working memory" vertex="1">
+          <mxGeometry height="50" width="330" x="810" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="firstf" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#888888;" value="Gestational age, lung disease&lt;br&gt;ventricular balance, repair timing,&lt;br&gt;and extent of repair" vertex="1">
+          <mxGeometry height="86" width="310" x="25" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="firstr" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#eaeaea;strokeColor=#777777;" value="&lt;b&gt;Initial eligibility&lt;/b&gt;&lt;br&gt;Patient and repair both meet the project’s entry criteria." vertex="1">
+          <mxGeometry height="86" width="320" x="410" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="firstc" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#cccccc;strokeColor=#505050;" value="&lt;b&gt;Potentially eligible&lt;/b&gt;&lt;br&gt;Assess the postoperative course." vertex="1">
+          <mxGeometry height="86" width="330" x="810" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="firstf-firstr" edge="1" parent="1" source="firstf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="firstr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="firstr-firstc" edge="1" parent="1" source="firstr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="firstc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="firststop" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;text;align=left;fontSize=15;fontColor=#494949;fillColor=none;strokeColor=none;" value="Outside entry criteria → explain the reason for individual review." vertex="1">
+          <mxGeometry height="36" width="750" x="25" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="secondf" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#888888;" value="Postoperative breathing support,&lt;br&gt;pulmonary hypertension treatment,&lt;br&gt;and signs of heart failure" vertex="1">
+          <mxGeometry height="86" width="310" x="25" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="secondr" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#eaeaea;strokeColor=#777777;" value="&lt;b&gt;Postoperative eligibility&lt;/b&gt;&lt;br&gt;Potentially eligible patient passes the postoperative screen." vertex="1">
+          <mxGeometry height="86" width="320" x="410" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="secondc" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#cccccc;strokeColor=#505050;" value="&lt;b&gt;Eligible for routine follow-up&lt;/b&gt;&lt;br&gt;Assess the discharge echocardiogram." vertex="1">
+          <mxGeometry height="86" width="330" x="810" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="secondf-secondr" edge="1" parent="1" source="secondf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="secondr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="secondr-secondc" edge="1" parent="1" source="secondr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="secondc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="secondstop" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;text;align=left;fontSize=15;fontColor=#494949;fillColor=none;strokeColor=none;" value="Pulmonary hypertension concern or complicated recovery → individual review." vertex="1">
+          <mxGeometry height="36" width="750" x="25" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="firstc-secondr" edge="1" parent="1" source="firstc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=0.5;exitY=1;entryX=0.84;entryY=0;" target="secondr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="975" y="325" />
+              <mxPoint x="679" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="thirdf" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#888888;" value="Discharge echocardiogram quality" vertex="1">
+          <mxGeometry height="86" width="310" x="25" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="thirdr" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#eaeaea;strokeColor=#777777;" value="&lt;b&gt;Image quality&lt;/b&gt;&lt;br&gt;Eligible patient has a fair, good, or excellent study." vertex="1">
+          <mxGeometry height="86" width="320" x="410" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="thirdc" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#cccccc;strokeColor=#505050;" value="&lt;b&gt;Scoring can proceed&lt;/b&gt;&lt;br&gt;Collect the residual findings." vertex="1">
+          <mxGeometry height="86" width="330" x="810" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="thirdf-thirdr" edge="1" parent="1" source="thirdf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="thirdr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="thirdr-thirdc" edge="1" parent="1" source="thirdr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="thirdc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="thirdstop" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;text;align=left;fontSize=15;fontColor=#494949;fillColor=none;strokeColor=none;" value="Poor-quality study → report the warning and stop scoring." vertex="1">
+          <mxGeometry height="36" width="750" x="25" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="secondc-thirdr" edge="1" parent="1" source="secondc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=0.5;exitY=1;entryX=0.84;entryY=0;" target="thirdr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="975" y="490" />
+              <mxPoint x="679" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fourthf" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#888888;" value="Function of both ventricles, valve leakage and gradients, and size of residual septal defects&lt;br&gt;&lt;b&gt;Example: right AV valve gradient 7 mmHg&lt;/b&gt;" vertex="1">
+          <mxGeometry height="120" width="310" x="25" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="fourthr" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#eaeaea;strokeColor=#777777;" value="&lt;b&gt;Score the completed assessment&lt;/b&gt;&lt;br&gt;All findings in lower range → score 1&lt;br&gt;Any higher-range finding → score 2" vertex="1">
+          <mxGeometry height="120" width="320" x="410" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="fourthc" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#cccccc;strokeColor=#505050;" value="&lt;b&gt;Residual lesion score recorded&lt;/b&gt;&lt;br&gt;Example: 7 mmHg exceeds the 6 mmHg threshold → score 2." vertex="1">
+          <mxGeometry height="120" width="330" x="810" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="fourthf-fourthr" edge="1" parent="1" source="fourthf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="fourthr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fourthr-fourthc" edge="1" parent="1" source="fourthr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="fourthc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="thirdc-fourthr" edge="1" parent="1" source="thirdc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=0.5;exitY=1;entryX=0.84;entryY=0;" target="fourthr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="975" y="655" />
+              <mxPoint x="679" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="report" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#eaeaea;strokeColor=#777777;" value="&lt;b&gt;Report the interval&lt;/b&gt;&lt;br&gt;A separate rule reads the stored score and selects its matching interval." vertex="1">
+          <mxGeometry height="106" width="320" x="410" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="fourthc-report" edge="1" parent="1" source="fourthc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=0.5;exitY=1;entryX=0.84;entryY=0;" target="report">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="975" y="835" />
+              <mxPoint x="679" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="final" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#cccccc;strokeColor=#505050;" value="&lt;b&gt;Clinic visits through year one&lt;/b&gt;&lt;br&gt;Score 1 → every 3–6 months&lt;br&gt;&lt;b&gt;Score 2 → every 2–3 months&lt;/b&gt;" vertex="1">
+          <mxGeometry height="106" width="330" x="810" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="report-final" edge="1" parent="1" source="report" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="final">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="shunt" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#888888;" value="&lt;b&gt;Residual atrial or ventricular septal defect present&lt;/b&gt;&lt;br&gt;Either defect sets one advisory flag." vertex="1">
+          <mxGeometry height="125" width="310" x="25" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="advisory" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#eaeaea;strokeColor=#777777;" value="&lt;b&gt;Report the advisory&lt;/b&gt;&lt;br&gt;The shunt flag is set and the follow-up interval has been reported." vertex="1">
+          <mxGeometry height="125" width="320" x="410" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="advice" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#171717;spacing=9;rounded=1;arcSize=12;fillColor=#cccccc;strokeColor=#505050;" value="&lt;b&gt;Confirm shunt location&lt;/b&gt;&lt;br&gt;If at or adjacent to a prosthetic patch or device, antibiotic prophylaxis is reasonable before qualifying dental procedures." vertex="1">
+          <mxGeometry height="125" width="330" x="810" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="shunt-advisory" edge="1" parent="1" source="shunt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="advisory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="advisory-advice" edge="1" parent="1" source="advisory" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="advice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="final-advisory" edge="1" parent="1" source="final" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#484848;exitX=0.5;exitY=1;entryX=0.84;entryY=0;" target="advisory">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="975" y="1000" />
+              <mxPoint x="678.8" y="1000" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
